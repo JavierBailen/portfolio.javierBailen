@@ -1,0 +1,73 @@
+---
+import Badge from "./Badge.astro"
+
+const PROJECTS = [
+  {
+    title: 'Sistema Gestión de Transportes',
+    description:  "Aplicación desarrollada para la gestión eficiente de viajes de transporte. Permite registrar plantas de destino y planificar los viajes de materiales, adaptada a las necesidades reales del trabajo de mi padre (Transportista). Facilita la exportación de datos a CSV y PDF mediante la librería OpenPDF. Desarrollada con Spring Boot (backend), Angular (frontend) y MySQL (base de datos), ofreciendo una interfaz intuitiva y moderna.",
+    images: ['/transportes1.png','/transportes2.png','/transportes3.png'],
+    tags: ['Springboot', 'Angular', 'MySql']
+  },
+
+  {
+    title: 'ToxiMarket',
+    description:  "Plataforma en desarrollo de compraventa de artículos de segunda mano desarrollada con Laravel+Livewire y utilización de componentes Flux. Permite a los usuarios registrarse, autenticarse y publicar productos con imágenes y descripciones. Incluye un sistema de roles: los administradores pueden acceder a un dashboard para supervisar y eliminar usuarios o artículos. La interfaz es moderna e interactiva, ofreciendo una experiencia completa y dinámica.",
+    images: ['/ToxiMarket1.png','/ToxiMarket2.png','/ToxiMarket3.png'],
+    tags: ['Laravel', 'Flux', 'MySql']
+  },
+
+]
+---
+
+<section id="proyectos" class="w-full lg:w-[740px] mx-auto py-2">
+
+
+  {PROJECTS.map(proyect => (
+    <article class="first:mt-0 mb-8">
+
+      <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{proyect.title}</h3>
+      <p class="text-lg mb-6 text-pretty">{proyect.description}</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 mb-4 rounded-lg overflow-hidden">
+        {proyect.images.map(img => (
+          <img
+            src={img}
+            alt={proyect.title}
+            class="w-full h-40 object-cover rounded-md shadow-white/10 cursor-pointer transition-transform duration-200 hover:scale-105"
+            data-lightbox-src={img}
+          />
+        ))}
+      </div>
+
+      <ul class="list-none flex flex-wrap gap-2">
+        {proyect.tags.map(tag => (
+          <li><Badge class="text-yellow-400">{tag}</Badge></li>
+        ))}
+      </ul>
+    </article>
+  ))}
+
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+  <img id="lightbox-img" class="max-w-4xl max-h-[90vh] rounded-md shadow-lg" />
+</div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('img[data-lightbox-src]').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.getAttribute('data-lightbox-src');
+      lightbox.classList.remove('hidden');
+    });
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.add('hidden');
+    }
+  });
+</script>

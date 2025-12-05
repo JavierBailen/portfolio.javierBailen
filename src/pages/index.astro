@@ -1,0 +1,120 @@
+---
+import Badge from '../components/Badge.astro';
+import Projects from '../components/Projects.astro';
+import SocialPill from '../components/SocialPill.astro';
+import Code from '../icons/Code.astro';
+import Github from '../icons/Github.astro';
+import Gmail from '../icons/Gmail.astro';
+import Linkedin from '../icons/Linkedin.astro';
+import Sobremi from '../icons/Sobremi.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Portfolio de Javier Bailén - Desarrollador y Programador Web">
+  
+  <main class="px-4">
+
+    <!-- SECCIÓN PRESENTACIÓN -->
+    <section class="w-full lg:w-[740px] mx-auto py-32 text-center flex flex-col items-center">
+
+      <img 
+        class="rounded-full w-40 h-40 mb-6 object-cover" 
+        src="https://media.licdn.com/dms/image/v2/D4E03AQF1tGXbeqZzrQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1716376521921?e=1766016000&v=beta&t=Hb3dnbFQV93e4KnXW8mSdeoIb4YykfUuYHXUtuf269M" 
+        alt="Foto de Javier"
+      >
+
+      <h1 class="text-white text-3xl lg:text-5xl font-bold flex items-center gap-x-3 pb-4">
+        <Sobremi class="w-8 h-8" />
+        Hey, soy Javier Bailén!
+      </h1>
+
+      <a 
+        href="https://www.linkedin.com/in/javierbailen" 
+        target="_blank" 
+        rel="noopener"
+      >
+        <Badge>Disponible para trabajar</Badge>
+      </a>
+
+      <h2 
+        id="sobremi"
+        class="text-lg lg:text-xl leading-relaxed max-w-[700px] mt-8 text-center"
+      >
+        <span class="text-yellow-200/90 font-semibold">
+          Desarrollador de Aplicaciones Web
+        </span> recién graduado en I.E.S Fernando III (Martos, Jaén).
+
+        <br /><br />
+
+        Especializado en backend con 
+        <strong class="text-yellow-200/90">Java (Spring Boot), PHP (Laravel)</strong>
+        y gestión de bases de datos 
+        <strong class="text-yellow-200/90">MySQL</strong>.  
+        Experiencia en CRUDs completos, APIs REST, autenticación y paneles administrativos.
+
+        <br /><br />
+
+        También con conocimientos en 
+        <strong class="text-yellow-200/90">HTML5, Angular, CSS3, JavaScript, Tailwind y Astro</strong>, 
+        lo que me permite desenvolverme como full-stack.
+
+        <br /><br />
+
+        Actualmente en búsqueda de mi primera oportunidad profesional para crecer y aportar valor.
+      </h2>
+
+      <!-- REDES -->
+      <ul class="list-none flex justify-center gap-4 mt-10">
+        <li>
+          <SocialPill href="https://www.linkedin.com/in/javierbailen">
+            <Linkedin class="w-6 h-6 text-blue-500" />
+            LinkedIn
+          </SocialPill>
+        </li>
+        <li>
+          <SocialPill href="https://github.com/JavierBailen">
+            <Github class="w-6 h-6 text-blue-500" />
+            GitHub
+          </SocialPill>
+        </li>
+        <li>
+          <SocialPill href="mailto:javierbaileng@gmail.com">
+            <Gmail class="w-6 h-6 text-blue-500" />
+            javierbaileng@gmail.com
+          </SocialPill>
+        </li>
+      </ul>
+
+    </section>
+
+
+
+    <!-- SECCIÓN PROYECTOS -->
+    <section class="w-full lg:w-[740px] mx-auto pt-4 pb-32">
+
+      <h2 
+        id="proyectos" 
+        class="text-2xl font-semibold mb-8 flex gap-x-3 items-center"
+      >
+        <Code class="size-7" />
+        Proyectos
+      </h2>
+
+      <Projects />
+    </section>
+
+
+
+    <!-- SECCIÓN CV -->
+    <section id="cv" class="w-full lg:w-[740px] mx-auto py-24 flex justify-center">
+      <a 
+        href="/cv-javier-bailen.pdf" 
+        download 
+        class="inline-flex items-center gap-2 px-6 py-3 bg-yellow-300 text-black font-semibold rounded-lg shadow-md hover:bg-yellow-400 transition-all text-lg"
+      >
+        📄 Descargar CV
+      </a>
+    </section>
+
+  </main>
+</Layout>
